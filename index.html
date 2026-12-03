@@ -99,7 +99,6 @@ footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
   <div class="wrap">
     <a class="brand" href="#top">Prerna Bellara</a>
     <div class="links">
-      <a href="#work">Work</a>
       <a href="#side-projects">Side projects</a>
       <a href="#writing">Writing</a>
       <a href="#experience">Experience</a>
@@ -116,7 +115,7 @@ footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
       <p class="lede">Senior AI Product Manager with 10+ years building AI and ML products. I own an AI platform end to end: the data and ML serving layer, governed metrics for AI agents, and the LLM-as-a-judge evaluation that decides whether an agent is ready to ship.</p>
       <p class="now"><i aria-hidden="true"></i>Now: Sr. Technical Product Manager, AI Platform</p>
       <div class="cta">
-        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn solid" href="Prerna_Bellara_Resume.pdf" target="_blank" rel="noopener">View my resume (PDF)</a>
         <a class="btn" href="https://medium.com/@prerna.bell" target="_blank" rel="noopener">Read on Medium</a>
       </div>
     </div>
@@ -130,17 +129,8 @@ footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
 </header>
 
 
-<section class="band" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="work-h">Selected work</h2>
-      <p>Platform bets I took from document to production, and what they changed.</p>
-    </div>
-    <div class="cases" id="cases"></div>
-  </div>
-</section>
 
-<section class="band" id="side-projects" aria-labelledby="side-h" style="padding-top:0">
+<section class="band" id="side-projects" aria-labelledby="side-h">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="side-h">Side projects</h2>
@@ -202,14 +192,6 @@ footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
 
 <script>
 {
-const cases=[
-  {tag:"Evaluation",t:"An LLM judge scientists trust",d:"Designed an LLM-as-a-judge system with rubrics, golden datasets and human calibration. Trust grew enough to move calibration from biweekly to monthly.",n:"6–8 hrs",u:"saved per scientist, per week"},
-  {tag:"Agent quality",t:"Quality gates for every agent launch",d:"Launched pre-launch agent monitoring and quality gates, scaling from 2–3 pilot agents to all 8 agents in a major launch.",n:"3–4",u:"major issues caught before go-live"},
-  {tag:"Data for agents",t:"A governed metrics layer",d:"Agents choose from registered metrics instead of writing SQL, making their answers deterministic. Scoped Phase 0 and took it to GO.",n:"10,848",u:"logged agent questions analysed"},
-  {tag:"ML infrastructure",t:"Model launches in under a day",d:"Authored the ML infrastructure Go/No-Go checklist and co-authored its proposal, approved by every reviewer including AppSec and the GM.",n:"7–10 → <1",u:"day target to launch a model"},
-  {tag:"Partner growth",t:"AI search and agent A/B testing",d:"Shipped AI-powered search and a platform for partners to deploy and A/B test their agents.",n:"+20%",u:"CTR, with 15% lower churn"},
-  {tag:"Google Cloud · Enterprise ML",t:"BigQuery ML for enterprise",d:"Led BigQuery ML integration strategy, coordinating 150 engineers, and drove Overstock's first ML proof of concept, which won a $100M commitment.",n:"$300M",u:"opportunity; GCP became preferred ML platform"}
-];
 const tl=[
   {y:"2023 – now",c:"Sr. Technical Product Manager, AI Platform",r:"Current role",d:"Strategy and roadmap for an AI platform powering search, discovery and agentic experiences."},
   {y:"2017 – 2023",c:"Google",r:"Customer Engineer, AI/ML | PM",d:"BigQuery ML integration for enterprise customers; templates for enterprise AI adoption on GCP."},
@@ -224,7 +206,6 @@ const side=[
   {t:"LLM Serving Cost Calculator",d:"Managed API or self-hosted GPUs? Enter your traffic and prices to find the break-even volume.",u:"projects/serving-cost/",k:"Infrastructure"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("cases").innerHTML=cases.map(c=>`<article class="case"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="res"><b>${esc(c.n)}</b><span>${esc(c.u)}</span></div></article>`).join("");
 document.getElementById("side").innerHTML=side.map(s=>`<article class="case"><span class="tag">Side project · ${esc(s.k)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="res"><a class="btn" href="${esc(s.u)}">Try it</a></div></article>`).join("");
 document.getElementById("tl").innerHTML=tl.map(e=>`<li><time>${esc(e.y)}</time><div><h3>${esc(e.c)}</h3><p class="role">${esc(e.r)}</p>${e.d?`<p class="d">${esc(e.d)}</p>`:""}</div></li>`).join("");
 }
