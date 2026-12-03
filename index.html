@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prerna Bellara</title>
-<meta name="description" content="Prerna Bellara, Senior AI Product Manager. AI platform, agent evaluation and ML infrastructure at AWS and Google.">
+<meta name="description" content="Prerna Bellara, Senior AI Product Manager. AI platform, agent evaluation and ML infrastructure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a senior PM's portfolio, calm and exact, numbers carry it
-   IDEA an agent launch pipeline: every agent passes through her stations before it ships
-   PICTURE a full-width route of six stations (data, metrics, serving, judge, gate, launch) with a token travelling it
-   COLOUR ice ground, deep ink band for the pipeline, one hot pink for results
-   TYPE Space Grotesk 500/600 display + Inter text
-   LAYOUT laptop: title band with figures to its right, pipeline band full bleed beneath; phone: title, pipeline as vertical route, figures */
+   IDEA a product leader's one-page record: headline, proof in numbers, then the work
+   PICTURE the impact figures beside the headline
+   COLOUR ice ground, deep ink footer, one hot pink for results
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT laptop: title with figures to its right, work cards beneath; phone: stacked */
 :root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3d5a66,#a9c4ce);--panel:light-dark(#ffffff,#0b3140);--line:light-dark(#b9d9e4,#1d4a5b);--deep:light-dark(#06222e,#03161e);--deepink:#e3f2f7;--pink:#ff2e7e;--pinkink:light-dark(#d1155f,#ff6ea4)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -49,19 +49,6 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:
 .figs b{display:block;font:600 clamp(28px,3.2vw,38px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .figs div:first-child b{color:var(--pinkink)}
 .figs span{display:block;margin-top:8px;font-size:14px;color:var(--soft);line-height:1.4}
-.pipe{background:var(--deep);color:var(--deepink)}
-.pipe .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,4vw,48px)}
-.pipe .head p{color:#a9c4ce;max-width:52ch}
-.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
-.route::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#2b6075 0 14px,transparent 14px 22px)}
-.token{position:absolute;top:19px;left:4%;width:20px;height:20px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px rgba(255,46,126,.25);animation:run 7s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes run{0%{left:4%}85%,100%{left:calc(96% - 20px)}}
-.route li{position:relative;z-index:1}
-.dot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#0f3a4b;border:2px solid #3f7f96;font:600 15px "Space Grotesk",sans-serif;color:#e3f2f7}
-.route li:last-child .dot{background:var(--pink);border-color:var(--pink);color:#fff}
-.route h3{font-size:18px;margin-top:16px;color:#fff}
-.route p{font-size:14px;color:#a9c4ce;margin-top:6px;line-height:1.45}
-.route em{display:block;font-style:normal;font:600 22px/1.1 "Space Grotesk",sans-serif;color:#ff7aab;margin-top:12px}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
 .sec-head p{color:var(--soft);max-width:56ch}
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -101,10 +88,10 @@ footer .btn{border-color:#e3f2f7}
 footer .btn.solid{background:#e3f2f7;color:#06222e}
 footer .mail{font-weight:600;color:#fff;margin-top:16px;overflow-wrap:anywhere}
 footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
-@media(max-width:980px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.route::before,.token{display:none}}
+@media(max-width:980px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero .wrap,.split,.write .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cases{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);row-gap:0}.route li{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:16px;padding-bottom:22px}.route li:not(:last-child)::after{content:"";position:absolute;left:28px;top:60px;bottom:0;width:3px;background:#2b6075}.route h3{margin-top:4px}.route li>div{grid-column:2}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}nav .links{gap:4px 14px}}
-@media(prefers-reduced-motion:reduce){.token{animation:none}html{scroll-behavior:auto}}
+@media(max-width:600px){.cases{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}nav .links{gap:4px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -126,39 +113,22 @@ footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
   <div class="wrap">
     <div>
       <h1>I build the AI platforms that agents are tested, served and launched on.</h1>
-      <p class="lede">Senior AI Product Manager with 10+ years at AWS and Google. I own the AI platform behind AWS Marketplace: the data and ML serving layer, governed metrics for AI agents, and the LLM-as-a-judge evaluation that decides whether an agent is ready to ship.</p>
-      <p class="now"><i aria-hidden="true"></i>Now: Sr. Technical Product Manager, AI Platform at Amazon Web Services</p>
+      <p class="lede">Senior AI Product Manager with 10+ years building AI and ML products. I own an AI platform end to end: the data and ML serving layer, governed metrics for AI agents, and the LLM-as-a-judge evaluation that decides whether an agent is ready to ship.</p>
+      <p class="now"><i aria-hidden="true"></i>Now: Sr. Technical Product Manager, AI Platform</p>
       <div class="cta">
         <a class="btn solid" href="#work">See my work</a>
         <a class="btn" href="https://medium.com/@prerna.bell" target="_blank" rel="noopener">Read on Medium</a>
       </div>
     </div>
     <div class="figs" aria-label="Impact in numbers">
-      <div><b>$5.8B</b><span>marketplace transactions run on the platform I own</span></div>
+      <div><b>$5.8B</b><span>in transactions run on the AI platform I own</span></div>
       <div><b>$3.4B</b><span>PLG-influenced revenue my roadmaps aligned toward</span></div>
-      <div><b>8 of 8</b><span>re:Invent agents passed through my quality gates</span></div>
+      <div><b>8 of 8</b><span>agents at launch passed through my quality gates</span></div>
       <div><b>$277M</b><span>revenue risk mitigated in a 10-team telemetry migration</span></div>
     </div>
   </div>
 </header>
 
-<section class="band pipe" aria-labelledby="pipe-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="pipe-h">How an agent gets to launch on my platform</h2>
-      <p>Each station is a product I shaped at AWS Marketplace. Together they turn an agent from a demo into something partners and customers can trust.</p>
-    </div>
-    <ol class="route">
-      <li class="token" aria-hidden="true"></li>
-      <li><span class="dot">1</span><div><h3>Unified data</h3><p>6+ data systems consolidated into one AI-first platform with a knowledge MCP server.</p><em>6 weeks</em><p>vision to development</p></div></li>
-      <li><span class="dot">2</span><div><h3>Governed metrics</h3><p>The LLM picks registered metrics instead of writing SQL, so answers are deterministic.</p><em>38 metrics</em><p>scoped against 10,848 agent questions</p></div></li>
-      <li><span class="dot">3</span><div><h3>ML serving</h3><p>Model launch infrastructure on Bedrock and EKS + vLLM, with a Go/No-Go checklist.</p><em>9 of 9</em><p>approvers said GO</p></div></li>
-      <li><span class="dot">4</span><div><h3>LLM-as-a-judge</h3><p>Rubrics, golden datasets and human calibration that scientists trust.</p><em>6–8 hrs</em><p>saved per scientist each week</p></div></li>
-      <li><span class="dot">5</span><div><h3>Quality gate</h3><p>Pre-launch monitoring that scaled from 2–3 pilot agents to every launch.</p><em>3–4</em><p>major issues caught before go-live</p></div></li>
-      <li><span class="dot">6</span><div><h3>Launch</h3><p>AI search and an agent A/B testing platform for partners.</p><em>+20% CTR</em><p>and 15% less churn, top 50 partners</p></div></li>
-    </ol>
-  </div>
-</section>
 
 <section class="band" id="work" aria-labelledby="work-h">
   <div class="wrap">
@@ -202,13 +172,13 @@ footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
     <div class="about" id="about">
       <h2>About</h2>
       <p>I'm a product manager who started as an engineer and a data scientist, and I still like being close to the model.</p>
-      <p>At AWS I write the PRFAQs and Go/No-Go checklists that move AI platforms from idea to launch, and I built my org's first quarterly prioritization process. Before that, at Google, I led BigQuery ML integration for enterprise customers. At PwC I built NLP and logistic regression models on clinical and genomic data. I studied Information Systems Management at Carnegie Mellon.</p>
+      <p>Today I write the PRFAQs and Go/No-Go checklists that move AI platforms from idea to launch, and I built my org's first quarterly prioritization process. Before that, at Google, I led BigQuery ML integration for enterprise customers. At PwC I built NLP and logistic regression models on clinical and genomic data. I studied Information Systems Management at Carnegie Mellon.</p>
       <div class="chips" aria-label="Focus areas">
-        <span>Agentic AI</span><span>LLM-as-a-judge evaluation</span><span>Agent monitoring</span><span>MCP</span><span>Governed metrics</span><span>Knowledge graphs</span><span>A/B testing</span><span>Bedrock</span><span>EKS + vLLM</span><span>Vertex AI</span><span>BigQuery</span><span>Python &amp; SQL</span>
+        <span>Agentic AI</span><span>LLM-as-a-judge evaluation</span><span>Agent monitoring</span><span>MCP</span><span>Governed metrics</span><span>Knowledge graphs</span><span>A/B testing</span><span>vLLM</span><span>Vertex AI</span><span>BigQuery</span><span>Python &amp; SQL</span>
       </div>
       <div class="creds">
         <h3>Recognition</h3>
-        <div class="chips" style="margin-top:0"><span>Amazon Bar Raiser</span><span>IEEE Senior Member</span><span>Forbes Technology Council</span><span>Techstars Mentor</span></div>
+        <div class="chips" style="margin-top:0"><span>IEEE Senior Member</span><span>Forbes Technology Council</span><span>Techstars Mentor</span></div>
       </div>
     </div>
   </div>
@@ -233,15 +203,15 @@ footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
 <script>
 {
 const cases=[
-  {tag:"AWS · Evaluation",t:"An LLM judge scientists trust",d:"Designed an LLM-as-a-judge system with rubrics, golden datasets and human calibration. Trust grew enough to move calibration from biweekly to monthly.",n:"6–8 hrs",u:"saved per scientist, per week"},
-  {tag:"AWS · Agent quality",t:"Quality gates for every agent launch",d:"Launched pre-launch agent monitoring and quality gates, scaling from 2–3 pilot agents to all 8 agents launched at AWS re:Invent.",n:"3–4",u:"major issues caught before go-live"},
-  {tag:"AWS · Data for agents",t:"A governed metrics layer",d:"Agents choose from registered metrics instead of writing SQL, making their answers deterministic. Scoped Phase 0 and took it to GO.",n:"10,848",u:"logged agent questions analysed"},
-  {tag:"AWS · ML infrastructure",t:"Model launches in under a day",d:"Authored the ML infrastructure Go/No-Go checklist and co-authored its proposal, approved by every reviewer including AppSec and the GM.",n:"7–10 → <1",u:"day target to launch a model"},
-  {tag:"AWS · Partner growth",t:"AI search and agent A/B testing",d:"Shipped AI-powered search and a platform for partners to deploy and A/B test their agents on AWS Marketplace.",n:"+20%",u:"CTR, with 15% lower churn"},
+  {tag:"Evaluation",t:"An LLM judge scientists trust",d:"Designed an LLM-as-a-judge system with rubrics, golden datasets and human calibration. Trust grew enough to move calibration from biweekly to monthly.",n:"6–8 hrs",u:"saved per scientist, per week"},
+  {tag:"Agent quality",t:"Quality gates for every agent launch",d:"Launched pre-launch agent monitoring and quality gates, scaling from 2–3 pilot agents to all 8 agents in a major launch.",n:"3–4",u:"major issues caught before go-live"},
+  {tag:"Data for agents",t:"A governed metrics layer",d:"Agents choose from registered metrics instead of writing SQL, making their answers deterministic. Scoped Phase 0 and took it to GO.",n:"10,848",u:"logged agent questions analysed"},
+  {tag:"ML infrastructure",t:"Model launches in under a day",d:"Authored the ML infrastructure Go/No-Go checklist and co-authored its proposal, approved by every reviewer including AppSec and the GM.",n:"7–10 → <1",u:"day target to launch a model"},
+  {tag:"Partner growth",t:"AI search and agent A/B testing",d:"Shipped AI-powered search and a platform for partners to deploy and A/B test their agents.",n:"+20%",u:"CTR, with 15% lower churn"},
   {tag:"Google Cloud · Enterprise ML",t:"BigQuery ML for enterprise",d:"Led BigQuery ML integration strategy, coordinating 150 engineers, and drove Overstock's first ML proof of concept, which won a $100M commitment.",n:"$300M",u:"opportunity; GCP became preferred ML platform"}
 ];
 const tl=[
-  {y:"2023 – now",c:"Amazon Web Services",r:"Sr. Technical Product Manager, AI Platform",d:"Strategy and roadmap for the AI platform behind AWS Marketplace search, discovery and agents."},
+  {y:"2023 – now",c:"Sr. Technical Product Manager, AI Platform",r:"Current role",d:"Strategy and roadmap for an AI platform powering search, discovery and agentic experiences."},
   {y:"2017 – 2023",c:"Google",r:"Customer Engineer, AI/ML | PM",d:"BigQuery ML integration for enterprise customers; templates for enterprise AI adoption on GCP."},
   {y:"2016 – 2017",c:"PwC",r:"Analytics Healthcare Consultant",d:"Predicted tumor lysis syndrome for ~246K patients; an ML-fed precision-medicine dashboard saved a pharma client $1M."},
   {y:"2011 – 2014",c:"Capgemini",r:"Healthcare Tech Lead",d:""},
