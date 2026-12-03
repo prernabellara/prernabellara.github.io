@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Serving Cost Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work money tool: the answer large, the assumptions in plain view
+   IDEA a build-vs-buy worksheet with its break-even chart
+   PICTURE two cost lines over traffic: a straight managed-API line and a stepped self-hosted line, crossing at the break-even volume, today's volume marked
+   COLOUR ice ground, ink line for managed, hot pink for self-hosted
+   TYPE Space Grotesk + Inter
+   LAYOUT laptop: inputs left, result and chart right; phone: result, chart, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3d5a66,#a9c4ce);--panel:light-dark(#fff,#0b3140);--line:light-dark(#b9d9e4,#1d4a5b);--pink:#ff2e7e;--pinkink:light-dark(#c8104f,#ff6ea4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:var(--soft);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{font-weight:600;color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,48px)}
+.lede{color:var(--soft);max-width:68ch;margin-top:12px}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:20px;margin-top:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+fieldset{border:0;margin:0;padding:0}
+fieldset+fieldset{margin-top:22px}
+legend{font:600 18px "Space Grotesk",sans-serif;margin-bottom:8px;padding:0}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 8.5em;gap:10px;align-items:center;padding:4px 0}
+.f label{font-size:15px}
+.f label small{display:block;color:var(--soft);font-size:13px}
+input{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.res div span{display:block;font-size:14px;color:var(--soft)}
+.res b{display:block;font:600 clamp(34px,4.4vw,52px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.res small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.k1{border-left:5px solid var(--ink);padding-left:12px}
+.k2{border-left:5px solid var(--pink);padding-left:12px}
+.k2 b{color:var(--pinkink)}
+.verdict{margin-top:16px;font-size:17px;font-weight:500}
+.fig{position:relative;min-height:340px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+svg .lab{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px;color:var(--soft)}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;margin-top:18px}
+button:hover{background:var(--ink);color:var(--bg)}
+.how{margin-top:16px;font-size:14px;color:var(--soft)}
+.how b{color:var(--ink)}
+.note{font-size:13px;color:var(--soft);margin-top:22px;max-width:90ch}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
+@media(max-width:460px){.res{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:minmax(0,1fr) 7em}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <div class="top"><span>Independent side project by Prerna Bellara · sample prices only, not affiliated with any employer or provider</span><a href="../../">Back to portfolio</a></div>
+  <h1>LLM Serving Cost Calculator</h1>
+  <p class="lede">Should you pay per token for a managed model API, or rent GPUs and serve an open model yourself? Managed cost grows with every request; self-hosting costs a fixed amount per GPU plus the team to run it. This finds where the two lines cross.</p>
+  <div class="grid">
+    <form class="panel" id="f" aria-label="Assumptions">
+      <fieldset><legend>Traffic</legend><div id="g-traffic"></div></fieldset>
+      <fieldset><legend>Managed API</legend><div id="g-api"></div></fieldset>
+      <fieldset><legend>Self-hosted</legend><div id="g-self"></div></fieldset>
+      <button type="button" id="reset">Reset to sample values</button>
+    </form>
+    <section class="panel out" aria-live="polite">
+      <div class="res">
+        <div class="k1"><span>Managed API per month</span><b id="mApi">–</b><small id="sApi"></small></div>
+        <div class="k2"><span>Self-hosted per month</span><b id="mSelf">–</b><small id="sSelf"></small></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <div class="fig"><svg id="chart" role="img" aria-label="Monthly cost against requests per day for both options"></svg></div>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Managed API</span><span><i style="background:var(--pink)"></i>Self-hosted (steps up a GPU at a time)</span></div>
+      <p class="how" id="how"></p>
+    </section>
+  </div>
+  <p class="note">Every price and throughput figure here is a sample for illustration; prices change often and vary by model and provider. Enter your own quotes and benchmarks. A 30-day month and 730 GPU hours per month are assumed.</p>
+</div></main>
+<script>
+{
+const F=[
+ ["traffic","rpd","Requests per day","",50000,1000],
+ ["traffic","tin","Input tokens per request","",1500,100],
+ ["traffic","tout","Output tokens per request","",400,50],
+ ["traffic","peak","Peak-to-average traffic","busiest hour vs average",2.5,.1],
+ ["api","pin","Price per 1M input tokens","$",3,.1],
+ ["api","pout","Price per 1M output tokens","$",15,.5],
+ ["self","gpuh","GPU price per hour","$",4,.1],
+ ["self","thr","Output tokens/sec per GPU","with batching",1500,50],
+ ["self","pre","Input token cost vs output","share of GPU time",.1,.01],
+ ["self","util","Target utilization","% of capacity at peak",60,5],
+ ["self","ming","Minimum GPUs","for redundancy",2,1],
+ ["self","ops","Team and tooling per month","$",8000,500]
+];
+const $=id=>document.getElementById(id);
+["traffic","api","self"].forEach(g=>$("g-"+g).innerHTML=F.filter(f=>f[0]===g).map(f=>`<div class="f"><label for="${f[1]}">${f[2]}${f[3]&&f[3]!=="$"?`<small>${f[3]}</small>`:""}</label><input type="number" id="${f[1]}" min="0" step="${f[5]}" inputmode="decimal"></div>`).join(""));
+const fill=()=>F.forEach(f=>$(f[1]).value=f[4]);
+const P=()=>Object.fromEntries(F.map(f=>[f[1],Math.max(0,+$(f[1]).value||0)]));
+const api=(p,r)=>30*r*(p.tin*p.pin+p.tout*p.pout)/1e6;
+const gpus=(p,r)=>{const tps=r*(p.tout+p.tin*p.pre)/86400*p.peak,cap=p.thr*Math.max(p.util,1)/100;return Math.max(p.ming,cap>0?Math.ceil(tps/cap):Infinity)};
+const self=(p,r)=>gpus(p,r)*p.gpuh*730+p.ops;
+const usd=v=>!isFinite(v)?"–":v>=1e6?"$"+(v/1e6).toFixed(2)+"M":"$"+Math.round(v).toLocaleString("en-US");
+const short=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(Math.round(v));
+const cross=p=>{let lo=0,hi=1;while(api(p,hi)<=self(p,hi)&&hi<1e9)hi*=2;if(hi>=1e9)return null;for(let r=Math.max(1,hi/2);r<=hi;r+=Math.max(1,hi/4000))if(api(p,r)>self(p,r))return r;return hi};
+const s=$("chart");
+const draw=()=>{
+  const p=P(),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const ma=api(p,p.rpd),ms=self(p,p.rpd),be=cross(p);
+  $("mApi").textContent=usd(ma);$("mSelf").textContent=usd(ms);
+  $("sApi").textContent=p.rpd?`${usd(ma/(30*p.rpd)*1000)} per 1,000 requests`:"";
+  $("sSelf").textContent=`${gpus(p,p.rpd)} GPU${gpus(p,p.rpd)===1?"":"s"} · ${p.rpd?usd(ms/(30*p.rpd)*1000)+" per 1,000 requests":""}`;
+  const diff=Math.abs(ma-ms),cheaper=ma<=ms?"The managed API":"Self-hosting";
+  $("verdict").textContent=`${cheaper} is cheaper by ${usd(diff)} a month at ${p.rpd.toLocaleString("en-US")} requests a day. `+(be?`Self-hosting breaks even at about ${short(be)} requests a day${be>p.rpd?`, ${(be/p.rpd).toFixed(1)}× today's traffic`:""}.`:"At these prices, self-hosting never breaks even.");
+  $("how").innerHTML=`<b>How it's worked out:</b> managed = 30 days × requests × (input tokens × input price + output tokens × output price). Self-hosted GPUs = peak tokens per second ÷ (throughput × utilization), at least the minimum; cost = GPUs × hourly price × 730 + team cost.`;
+  const xmax=Math.max(p.rpd*3,be?be*1.4:0,1000),N=240;
+  const L=W<520?52:64,R=16,T=16,B=36,iw=W-L-R,ih=H-T-B;
+  let ymax=0;for(let i=0;i<=N;i++){const r=xmax*i/N;ymax=Math.max(ymax,api(p,r),self(p,r))}
+  if(!isFinite(ymax)||ymax<=0)ymax=1;
+  const X=r=>L+r/xmax*iw,Y=v=>T+ih-Math.min(v,ymax)/ymax*ih;
+  const path=fn=>{let d="";for(let i=0;i<=N;i++){const r=xmax*i/N;d+=(i?"L":"M")+X(r).toFixed(1)+" "+Y(fn(p,r)).toFixed(1)}return d};
+  const nt=W<520?3:5;let g="";
+  for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end">${usd(v)}</text>`}
+  for(let i=0;i<=nt;i++){const r=xmax*i/nt;g+=`<text x="${X(r)}" y="${H-12}" text-anchor="${i===0?"start":i===nt?"end":"middle"}">${short(r)}</text>`}
+  g+=`<path d="${path(api)}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="${path(self)}" fill="none" stroke="var(--pink)" stroke-width="3"/>`;
+  const cx=X(p.rpd);g+=`<line x1="${cx}" x2="${cx}" y1="${T}" y2="${T+ih}" stroke="var(--soft)" stroke-dasharray="4 4"/><text class="lab" x="${cx+(cx>W-120?-6:6)}" y="${T+14}" text-anchor="${cx>W-120?"end":"start"}">Today</text>`;
+  if(be&&be<=xmax){const bx=X(be),by=Y(api(p,be));g+=`<circle cx="${bx}" cy="${by}" r="7" fill="var(--pink)" stroke="var(--panel)" stroke-width="3"/><text class="lab" x="${bx+(bx>W-150?-12:12)}" y="${by+(by<T+40?22:-12)}" text-anchor="${bx>W-150?"end":"start"}" style="fill:var(--ink)">Break-even ${short(be)}/day</text>`}
+  g+=`<text x="${W-R}" y="${H-26}" text-anchor="end">requests per day</text>`;
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+$("f").addEventListener("input",draw);$("f").addEventListener("submit",e=>e.preventDefault());
+$("reset").addEventListener("click",()=>{fill();draw()});
+fill();draw();
+}
+</script>
+</body>
+</html>

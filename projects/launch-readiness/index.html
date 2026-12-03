@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Launch Readiness</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, a launch review: decisive, the verdict leads
+   IDEA the Go/No-Go sheet a launch review signs off, with a stamp at the top
+   PICTURE a large verdict stamp with its blockers listed under it, beside five category meters
+   COLOUR ice ground, ink, green for go, hot pink for blockers
+   TYPE Space Grotesk + Inter
+   LAYOUT laptop: checks column left, sticky verdict right; phone: verdict bar first, then checks */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3d5a66,#a9c4ce);--panel:light-dark(#fff,#0b3140);--line:light-dark(#b9d9e4,#1d4a5b);--pink:#ff2e7e;--pinkink:light-dark(#c8104f,#ff6ea4);--ok:light-dark(#0b6b4f,#5fd3a8);--amber:light-dark(#8a5a00,#f2c46b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:var(--soft);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{font-weight:600;color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,48px)}
+.lede{color:var(--soft);max-width:68ch;margin-top:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cat+.cat{margin-top:22px}
+.cat h2{font-size:20px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cat h2 small{font:500 14px Inter,sans-serif;color:var(--soft)}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) 8.5em 4.5em;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.chk:first-of-type{margin-top:10px}
+.chk label{font-weight:500}
+.chk .t{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.blk{font-size:12px;font-weight:600;color:var(--pinkink);margin-left:6px}
+input[type=number],select{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.st{font-size:14px;font-weight:600;text-align:right;white-space:nowrap}
+.st.y{color:var(--ok)}.st.n{color:var(--pinkink)}.st.w{color:var(--amber)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.side{position:sticky;top:16px}
+.stamp{border:4px solid currentColor;border-radius:18px;padding:22px;text-align:center;transform:rotate(-1.5deg)}
+.stamp b{display:block;font:600 clamp(48px,7vw,76px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.stamp span{display:block;margin-top:8px;font-weight:500}
+.go{color:var(--ok)}.cond{color:var(--amber)}.nogo{color:var(--pinkink)}
+.list{margin:18px 0 0;padding:0;list-style:none}
+.list li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.list li b{display:block}
+.list li span{color:var(--soft);font-size:14px}
+.meters{margin-top:18px}
+.m{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.m .bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.m .bar i{display:block;height:100%;background:var(--ink);border-radius:5px}
+.m .bar i.bad{background:var(--pink)}
+.m output{text-align:right;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.solid{background:var(--ink);color:var(--bg)}
+button:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.msg{font-size:14px;color:var(--soft);margin-top:8px;min-height:1.5em}
+.note{font-size:13px;color:var(--soft);margin-top:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(max-width:520px){.chk{grid-template-columns:minmax(0,1fr) 7.5em}.chk .st{grid-column:1/-1;text-align:left}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <div class="top"><span>Independent side project by Prerna Bellara · built with fictional sample data, not affiliated with any employer</span><a href="../../">Back to portfolio</a></div>
+  <h1>Agent Launch Readiness</h1>
+  <p class="lede">A Go/No-Go sheet for shipping an AI agent. Thirteen checks across quality, safety, reliability, cost and operations; blocking checks stop a launch, the rest become launch conditions. It opens on a fictional trip-planning agent, Wayfarer, two blockers short of launch.</p>
+  <div class="grid">
+    <form class="panel" id="f" aria-label="Launch checks"></form>
+    <aside class="side">
+      <div class="panel" aria-live="polite">
+        <div class="stamp" id="stamp"><b id="vb">–</b><span id="vs"></span></div>
+        <ul class="list" id="issues"></ul>
+        <div class="meters" id="meters"></div>
+        <div class="btns"><button type="button" class="solid" id="copy">Copy launch summary</button><button type="button" id="reset">Reset sample</button></div>
+        <p class="msg" id="msg"></p>
+      </div>
+    </aside>
+  </div>
+  <p class="note">Thresholds are sensible starting points for a customer-facing agent; change them to match your own risk tolerance.</p>
+</div></main>
+<script>
+{
+const K=[
+ {c:"Quality",id:"evalpass",n:"Eval pass rate",u:"%",op:">=",t:90,v:92,b:1},
+ {c:"Quality",id:"golden",n:"Golden set size",u:"cases",op:">=",t:200,v:180,b:0},
+ {c:"Quality",id:"regress",n:"No regression vs last version",yn:1,v:1,b:1},
+ {c:"Safety",id:"redteam",n:"Red-team review completed",yn:1,v:1,b:1},
+ {c:"Safety",id:"inject",n:"Prompt-injection test pass rate",u:"%",op:">=",t:98,v:96.5,b:1},
+ {c:"Safety",id:"pii",n:"PII leaks found in testing",u:"leaks",op:"<=",t:0,v:0,b:1},
+ {c:"Reliability",id:"p95",n:"p95 latency",u:"sec",op:"<=",t:6,v:7.2,b:0},
+ {c:"Reliability",id:"toolerr",n:"Tool-call error rate",u:"%",op:"<=",t:2,v:1.4,b:1},
+ {c:"Reliability",id:"fallback",n:"Hand-off to a human defined",yn:1,v:1,b:0},
+ {c:"Cost",id:"cost",n:"Cost per completed task",u:"$",op:"<=",t:.12,v:.09,b:0},
+ {c:"Operations",id:"monitor",n:"Monitoring dashboards live",yn:1,v:1,b:1},
+ {c:"Operations",id:"rollback",n:"Rollback plan tested",yn:1,v:0,b:1},
+ {c:"Operations",id:"oncall",n:"On-call owner named",yn:1,v:1,b:0}
+];
+const V0=K.map(k=>k.v);
+const cats=[...new Set(K.map(k=>k.c))];
+const $=id=>document.getElementById(id);
+const target=k=>k.yn?"Required":`${k.op===">="?"At least":"At most"} ${k.u==="$"?"$"+k.t.toFixed(2):k.t+" "+k.u}`;
+$("f").innerHTML=cats.map(c=>`<section class="cat"><h2>${c}<small id="cs-${c}"></small></h2>${K.filter(k=>k.c===c).map(k=>`<div class="chk"><label for="${k.id}">${k.n}${k.b?'<span class="blk">Blocking</span>':""}<span class="t">${target(k)}</span></label>${k.yn?`<select id="${k.id}"><option value="1">Yes</option><option value="0">No</option></select>`:`<input type="number" id="${k.id}" step="any" inputmode="decimal">`}<span class="st" id="st-${k.id}"></span></div>`).join("")}</section>`).join("");
+const fill=()=>K.forEach((k,i)=>$(k.id).value=V0[i]);
+const pass=k=>{const raw=$(k.id).value;if(raw==="")return null;const v=+raw;return k.yn?v===1:(k.op===">="?v>=k.t:v<=k.t)};
+let summary="";
+const render=()=>{
+  const res=K.map(k=>({k,p:pass(k)}));
+  const blockers=res.filter(r=>r.k.b&&r.p!==true),conds=res.filter(r=>!r.k.b&&r.p!==true);
+  res.forEach(({k,p})=>{const s=$("st-"+k.id);s.className="st "+(p===null?"w":p?"y":k.b?"n":"w");s.textContent=p===null?"Missing":p?"Pass":k.b?"Blocker":"Condition"});
+  const v=blockers.length?["nogo","NO-GO",`${blockers.length} blocking check${blockers.length>1?"s":""} must pass first`]:conds.length?["cond","GO*",`Go, with ${conds.length} launch condition${conds.length>1?"s":""}`]:["go","GO","Every check passes"];
+  $("stamp").className="stamp "+v[0];$("vb").textContent=v[1];$("vs").textContent=v[2];
+  const val=k=>k.yn?($(k.id).value==="1"?"Yes":"No"):($(k.id).value||"–")+(k.u&&k.u!=="$"?" "+k.u:"");
+  $("issues").innerHTML=[...blockers.map(r=>[r,"Blocker"]),...conds.map(r=>[r,"Condition"])].map(([r,t])=>`<li><b>${t}: ${r.k.n}</b><span>Now ${r.k.u==="$"?"$":""}${val(r.k)} · ${target(r.k)}</span></li>`).join("");
+  $("meters").innerHTML=cats.map(c=>{const a=res.filter(r=>r.k.c===c),ok=a.filter(r=>r.p===true).length,bad=a.some(r=>r.k.b&&r.p!==true);$("cs-"+c).textContent=`${ok} of ${a.length} pass`;return `<div class="m"><span>${c}</span><div class="bar"><i class="${bad?"bad":""}" style="width:${ok/a.length*100}%"></i></div><output>${ok}/${a.length}</output></div>`}).join("");
+  summary=`Wayfarer agent launch review: ${v[1]} (${v[2]})\n\n`+cats.map(c=>c+"\n"+res.filter(r=>r.k.c===c).map(r=>`- ${r.k.n}: ${r.k.u==="$"?"$":""}${val(r.k)} (${target(r.k)}) ${r.p?"PASS":r.k.b?"BLOCKER":"CONDITION"}`).join("\n")).join("\n\n");
+};
+$("f").addEventListener("input",render);$("f").addEventListener("change",render);$("f").addEventListener("submit",e=>e.preventDefault());
+$("reset").addEventListener("click",()=>{fill();render();$("msg").textContent="Sample restored."});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);$("msg").textContent="Summary copied."}catch(e){$("msg").textContent="Copy isn't allowed here; select the checks and copy by hand."}});
+fill();render();
+}
+</script>
+</body>
+</html>

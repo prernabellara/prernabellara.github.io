@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prerna Bellara</title>
+<meta name="description" content="Prerna Bellara, Senior AI Product Manager. AI platform, agent evaluation and ML infrastructure at AWS and Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a senior PM's portfolio, calm and exact, numbers carry it
+   IDEA an agent launch pipeline: every agent passes through her stations before it ships
+   PICTURE a full-width route of six stations (data, metrics, serving, judge, gate, launch) with a token travelling it
+   COLOUR ice ground, deep ink band for the pipeline, one hot pink for results
+   TYPE Space Grotesk 500/600 display + Inter text
+   LAYOUT laptop: title band with figures to its right, pipeline band full bleed beneath; phone: title, pipeline as vertical route, figures */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3d5a66,#a9c4ce);--panel:light-dark(#ffffff,#0b3140);--line:light-dark(#b9d9e4,#1d4a5b);--deep:light-dark(#06222e,#03161e);--deepink:#e3f2f7;--pink:#ff2e7e;--pinkink:light-dark(#d1155f,#ff6ea4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.brand{font:600 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;font-weight:500;padding:8px 0;color:var(--soft)}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,64px)}
+.hero .lede{font-size:17px;color:var(--soft);max-width:62ch;margin-top:20px}
+.now{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:500}
+.now i{width:10px;height:10px;border-radius:50%;background:var(--pink);flex:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.figs div{background:var(--panel);padding:18px 18px 16px}
+.figs b{display:block;font:600 clamp(28px,3.2vw,38px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.figs div:first-child b{color:var(--pinkink)}
+.figs span{display:block;margin-top:8px;font-size:14px;color:var(--soft);line-height:1.4}
+.pipe{background:var(--deep);color:var(--deepink)}
+.pipe .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,4vw,48px)}
+.pipe .head p{color:#a9c4ce;max-width:52ch}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#2b6075 0 14px,transparent 14px 22px)}
+.token{position:absolute;top:19px;left:4%;width:20px;height:20px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px rgba(255,46,126,.25);animation:run 7s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes run{0%{left:4%}85%,100%{left:calc(96% - 20px)}}
+.route li{position:relative;z-index:1}
+.dot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#0f3a4b;border:2px solid #3f7f96;font:600 15px "Space Grotesk",sans-serif;color:#e3f2f7}
+.route li:last-child .dot{background:var(--pink);border-color:var(--pink);color:#fff}
+.route h3{font-size:18px;margin-top:16px;color:#fff}
+.route p{font-size:14px;color:#a9c4ce;margin-top:6px;line-height:1.45}
+.route em{display:block;font-style:normal;font:600 22px/1.1 "Space Grotesk",sans-serif;color:#ff7aab;margin-top:12px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
+.sec-head p{color:var(--soft);max-width:56ch}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.case .tag{font-size:13px;font-weight:600;color:var(--soft)}
+.case p{color:var(--soft);font-size:15px}
+.case .res{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.case .res b{font:600 26px/1 "Space Grotesk",sans-serif;color:var(--pinkink);white-space:nowrap}
+.case .res span{font-size:14px;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.write{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.write .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.write p{color:var(--soft);margin-top:14px;max-width:56ch}
+.mlogo{display:flex;align-items:center;gap:18px;padding:26px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
+.mlogo svg{flex:none}
+.mlogo b{display:block;font:600 20px "Space Grotesk",sans-serif}
+.mlogo span{color:var(--soft);font-size:14px}
+.mlogo:hover{border-color:var(--pink)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl time{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.tl h3{font-size:18px}
+.tl .role{color:var(--soft);font-size:15px;margin-top:2px}
+.tl p.d{font-size:15px;margin-top:8px}
+.about p{color:var(--soft);margin-top:14px;max-width:62ch}
+.about p:first-of-type{color:var(--ink);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.creds{margin-top:28px}
+.creds h3{font-size:16px;margin-bottom:10px}
+footer{background:var(--deep);color:var(--deepink)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+footer h2{font-size:clamp(30px,4vw,48px)}
+footer p{color:#a9c4ce;margin-top:12px}
+footer .btn{border-color:#e3f2f7}
+footer .btn.solid{background:#e3f2f7;color:#06222e}
+footer .mail{font-weight:600;color:#fff;margin-top:16px;overflow-wrap:anywhere}
+footer small{display:block;margin-top:28px;color:#6f95a3;font-size:13px}
+@media(max-width:980px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.route::before,.token{display:none}}
+@media(max-width:760px){.hero .wrap,.split,.write .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cases{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);row-gap:0}.route li{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:16px;padding-bottom:22px}.route li:not(:last-child)::after{content:"";position:absolute;left:28px;top:60px;bottom:0;width:3px;background:#2b6075}.route h3{margin-top:4px}.route li>div{grid-column:2}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}nav .links{gap:4px 14px}}
+@media(prefers-reduced-motion:reduce){.token{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Prerna Bellara</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#side-projects">Side projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="https://www.linkedin.com/in/prerna-bellara/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>I build the AI platforms that agents are tested, served and launched on.</h1>
+      <p class="lede">Senior AI Product Manager with 10+ years at AWS and Google. I own the AI platform behind AWS Marketplace: the data and ML serving layer, governed metrics for AI agents, and the LLM-as-a-judge evaluation that decides whether an agent is ready to ship.</p>
+      <p class="now"><i aria-hidden="true"></i>Now: Sr. Technical Product Manager, AI Platform at Amazon Web Services</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn" href="https://medium.com/@prerna.bell" target="_blank" rel="noopener">Read on Medium</a>
+      </div>
+    </div>
+    <div class="figs" aria-label="Impact in numbers">
+      <div><b>$5.8B</b><span>marketplace transactions run on the platform I own</span></div>
+      <div><b>$3.4B</b><span>PLG-influenced revenue my roadmaps aligned toward</span></div>
+      <div><b>8 of 8</b><span>re:Invent agents passed through my quality gates</span></div>
+      <div><b>$277M</b><span>revenue risk mitigated in a 10-team telemetry migration</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band pipe" aria-labelledby="pipe-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="pipe-h">How an agent gets to launch on my platform</h2>
+      <p>Each station is a product I shaped at AWS Marketplace. Together they turn an agent from a demo into something partners and customers can trust.</p>
+    </div>
+    <ol class="route">
+      <li class="token" aria-hidden="true"></li>
+      <li><span class="dot">1</span><div><h3>Unified data</h3><p>6+ data systems consolidated into one AI-first platform with a knowledge MCP server.</p><em>6 weeks</em><p>vision to development</p></div></li>
+      <li><span class="dot">2</span><div><h3>Governed metrics</h3><p>The LLM picks registered metrics instead of writing SQL, so answers are deterministic.</p><em>38 metrics</em><p>scoped against 10,848 agent questions</p></div></li>
+      <li><span class="dot">3</span><div><h3>ML serving</h3><p>Model launch infrastructure on Bedrock and EKS + vLLM, with a Go/No-Go checklist.</p><em>9 of 9</em><p>approvers said GO</p></div></li>
+      <li><span class="dot">4</span><div><h3>LLM-as-a-judge</h3><p>Rubrics, golden datasets and human calibration that scientists trust.</p><em>6–8 hrs</em><p>saved per scientist each week</p></div></li>
+      <li><span class="dot">5</span><div><h3>Quality gate</h3><p>Pre-launch monitoring that scaled from 2–3 pilot agents to every launch.</p><em>3–4</em><p>major issues caught before go-live</p></div></li>
+      <li><span class="dot">6</span><div><h3>Launch</h3><p>AI search and an agent A/B testing platform for partners.</p><em>+20% CTR</em><p>and 15% less churn, top 50 partners</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="work-h">Selected work</h2>
+      <p>Platform bets I took from document to production, and what they changed.</p>
+    </div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section class="band" id="side-projects" aria-labelledby="side-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="side-h">Side projects</h2>
+      <p>Interactive tools I built on my own time to explore ideas in AI product management. They use fictional sample data and are not part of my work at any employer.</p>
+    </div>
+    <div class="cases" id="side" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"></div>
+  </div>
+</section>
+
+<section class="band write" id="writing" aria-labelledby="write-h">
+  <div class="wrap">
+    <div>
+      <h2 id="write-h">Writing</h2>
+      <p>I write on Medium about product management and building with AI and ML. New articles appear there first.</p>
+    </div>
+    <a class="mlogo" href="https://medium.com/@prerna.bell" target="_blank" rel="noopener">
+      <svg width="56" height="32" viewBox="0 0 56 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor"/><ellipse cx="40" cy="16" rx="8" ry="15" fill="currentColor"/><ellipse cx="52.5" cy="16" rx="3" ry="14" fill="currentColor"/></svg>
+      <div><b>Read my articles</b><span>medium.com/@prerna.bell</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="band" id="experience" aria-labelledby="exp-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="exp-h">Experience</h2>
+      <ol class="tl" id="tl" style="margin-top:24px"></ol>
+    </div>
+    <div class="about" id="about">
+      <h2>About</h2>
+      <p>I'm a product manager who started as an engineer and a data scientist, and I still like being close to the model.</p>
+      <p>At AWS I write the PRFAQs and Go/No-Go checklists that move AI platforms from idea to launch, and I built my org's first quarterly prioritization process. Before that, at Google, I led BigQuery ML integration for enterprise customers. At PwC I built NLP and logistic regression models on clinical and genomic data. I studied Information Systems Management at Carnegie Mellon.</p>
+      <div class="chips" aria-label="Focus areas">
+        <span>Agentic AI</span><span>LLM-as-a-judge evaluation</span><span>Agent monitoring</span><span>MCP</span><span>Governed metrics</span><span>Knowledge graphs</span><span>A/B testing</span><span>Bedrock</span><span>EKS + vLLM</span><span>Vertex AI</span><span>BigQuery</span><span>Python &amp; SQL</span>
+      </div>
+      <div class="creds">
+        <h3>Recognition</h3>
+        <div class="chips" style="margin-top:0"><span>Amazon Bar Raiser</span><span>IEEE Senior Member</span><span>Forbes Technology Council</span><span>Techstars Mentor</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk about AI platforms.</h2>
+      <p>Open to conversations about AI product leadership, agent evaluation and mentoring.</p>
+      <p class="mail">prerna.bell@gmail.com</p>
+    </div>
+    <div class="cta" style="margin-top:0">
+      <a class="btn solid" href="mailto:prerna.bell@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/prerna-bellara/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://medium.com/@prerna.bell" target="_blank" rel="noopener">Medium</a>
+    </div>
+  </div>
+  <div class="wrap"><small>© 2026 Prerna Bellara · Sunnyvale, California</small></div>
+</footer>
+
+<script>
+{
+const cases=[
+  {tag:"AWS · Evaluation",t:"An LLM judge scientists trust",d:"Designed an LLM-as-a-judge system with rubrics, golden datasets and human calibration. Trust grew enough to move calibration from biweekly to monthly.",n:"6–8 hrs",u:"saved per scientist, per week"},
+  {tag:"AWS · Agent quality",t:"Quality gates for every agent launch",d:"Launched pre-launch agent monitoring and quality gates, scaling from 2–3 pilot agents to all 8 agents launched at AWS re:Invent.",n:"3–4",u:"major issues caught before go-live"},
+  {tag:"AWS · Data for agents",t:"A governed metrics layer",d:"Agents choose from registered metrics instead of writing SQL, making their answers deterministic. Scoped Phase 0 and took it to GO.",n:"10,848",u:"logged agent questions analysed"},
+  {tag:"AWS · ML infrastructure",t:"Model launches in under a day",d:"Authored the ML infrastructure Go/No-Go checklist and co-authored its proposal, approved by every reviewer including AppSec and the GM.",n:"7–10 → <1",u:"day target to launch a model"},
+  {tag:"AWS · Partner growth",t:"AI search and agent A/B testing",d:"Shipped AI-powered search and a platform for partners to deploy and A/B test their agents on AWS Marketplace.",n:"+20%",u:"CTR, with 15% lower churn"},
+  {tag:"Google Cloud · Enterprise ML",t:"BigQuery ML for enterprise",d:"Led BigQuery ML integration strategy, coordinating 150 engineers, and drove Overstock's first ML proof of concept, which won a $100M commitment.",n:"$300M",u:"opportunity; GCP became preferred ML platform"}
+];
+const tl=[
+  {y:"2023 – now",c:"Amazon Web Services",r:"Sr. Technical Product Manager, AI Platform",d:"Strategy and roadmap for the AI platform behind AWS Marketplace search, discovery and agents."},
+  {y:"2017 – 2023",c:"Google",r:"Customer Engineer, AI/ML | PM",d:"BigQuery ML integration for enterprise customers; templates for enterprise AI adoption on GCP."},
+  {y:"2016 – 2017",c:"PwC",r:"Analytics Healthcare Consultant",d:"Predicted tumor lysis syndrome for ~246K patients; an ML-fed precision-medicine dashboard saved a pharma client $1M."},
+  {y:"2011 – 2014",c:"Capgemini",r:"Healthcare Tech Lead",d:""},
+  {y:"2015",c:"Carnegie Mellon University",r:"Master of Information Systems Management",d:""}
+];
+const side=[
+  {t:"Agent Eval Playground",d:"Tune an LLM-as-a-judge rubric and watch how well its verdicts agree with human reviewers, measured with Cohen's kappa.",u:"projects/eval-playground/",k:"Evaluation"},
+  {t:"Agent Launch Readiness",d:"A Go/No-Go scorecard for shipping an AI agent: 13 checks across quality, safety, reliability, cost and operations.",u:"projects/launch-readiness/",k:"Launch"},
+  {t:"Governed Metrics Demo",d:"The same business question answered by free-written SQL and by a governed metric, and why only one gives the same answer twice.",u:"projects/governed-metrics/",k:"Data for agents"},
+  {t:"LLM Serving Cost Calculator",d:"Managed API or self-hosted GPUs? Enter your traffic and prices to find the break-even volume.",u:"projects/serving-cost/",k:"Infrastructure"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("cases").innerHTML=cases.map(c=>`<article class="case"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="res"><b>${esc(c.n)}</b><span>${esc(c.u)}</span></div></article>`).join("");
+document.getElementById("side").innerHTML=side.map(s=>`<article class="case"><span class="tag">Side project · ${esc(s.k)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="res"><a class="btn" href="${esc(s.u)}">Try it</a></div></article>`).join("");
+document.getElementById("tl").innerHTML=tl.map(e=>`<li><time>${esc(e.y)}</time><div><h3>${esc(e.c)}</h3><p class="role">${esc(e.r)}</p>${e.d?`<p class="d">${esc(e.d)}</p>`:""}</div></li>`).join("");
+}
+</script>
+</body>
+</html>

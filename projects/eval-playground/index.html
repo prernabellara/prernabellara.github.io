@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Eval Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, a calibration bench: precise, calm, numbers first
+   IDEA a judge's scoring sheet laid next to a human reviewer's sheet
+   PICTURE the live agreement readout (agreement %, kappa, 2x2 matrix) beside the rubric controls; every answer row shows its score bar against the threshold line
+   COLOUR ice ground, ink, hot pink for disagreements and the threshold
+   TYPE Space Grotesk + Inter
+   LAYOUT laptop: rubric left, readout right, answer sheet full width below; phone: readout, rubric, sheet */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3d5a66,#a9c4ce);--panel:light-dark(#fff,#0b3140);--line:light-dark(#b9d9e4,#1d4a5b);--pink:#ff2e7e;--pinkink:light-dark(#c8104f,#ff6ea4);--ok:light-dark(#0b6b4f,#5fd3a8);--bar:light-dark(#06222e,#a9d8e8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:var(--soft);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{font-weight:600;color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,48px)}
+.lede{color:var(--soft);max-width:68ch;margin-top:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;margin-top:28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel h2{font-size:20px;margin-bottom:14px}
+.w{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;align-items:center;gap:12px;min-height:44px}
+.w label{font-weight:500}
+.w output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--pink);height:32px}
+.row2{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.row2 label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.big b{display:block;font:600 clamp(40px,5vw,60px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.big span{font-size:14px;color:var(--soft)}
+.verdict{margin-top:14px;font-weight:600}
+.cm{margin-top:18px;display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:6px;font-size:14px}
+.cm div{padding:10px;border-radius:10px;text-align:center;font-variant-numeric:tabular-nums}
+.cm .h{color:var(--soft);background:none;padding:4px}
+.cm .a{background:color-mix(in srgb,var(--ok) 16%,transparent);font-weight:600}
+.cm .d{background:color-mix(in srgb,var(--pink) 18%,transparent);font-weight:600}
+.cm b{display:block;font:600 24px "Space Grotesk",sans-serif}
+.sheet{margin-top:20px}
+.sheet h2{font-size:24px;margin-bottom:6px}
+.sheet>p{color:var(--soft);margin-bottom:14px}
+.item{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 7.5em 7.5em;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.item q{font-weight:600;quotes:none}
+.item .ans{font-size:14px;color:var(--soft);margin-top:4px}
+.sc{position:relative;height:12px;border-radius:6px;background:color-mix(in srgb,var(--bar) 12%,transparent)}
+.sc i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--bar)}
+.sc s{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--pink)}
+.scn{font-size:13px;color:var(--soft);margin-top:6px;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.pass{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.fail{background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pinkink)}
+.hb{border:1.5px dashed var(--line);background:transparent;min-height:36px;padding:0 12px}
+.item.dis{background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 10%,transparent),transparent 60%)}
+.lbl{font-size:12px;color:var(--soft);display:block;margin-bottom:4px}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.how h3{font-size:18px;margin-bottom:6px}
+.how p{color:var(--soft);font-size:15px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.grid .read{order:-1}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.item>div:first-child,.item>div:nth-child(2){grid-column:1/-1}.w{grid-template-columns:7.5em minmax(0,1fr) 2.2em}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <div class="top"><span>Independent side project by Prerna Bellara · built with fictional sample data, not affiliated with any employer</span><a href="../../">Back to portfolio</a></div>
+  <h1>Agent Eval Playground</h1>
+  <p class="lede">An LLM judge is only useful if it agrees with the people it stands in for. Tune the rubric below and watch how often the judge's verdicts match human reviewers on eleven answers from a fictional bike shop's support agent.</p>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="rub-h">
+      <h2 id="rub-h">Rubric weights</h2>
+      <div id="weights"></div>
+      <div class="w"><label for="thr">Pass threshold</label><input type="range" id="thr" min="2" max="5" step="0.1" value="3.8"><output id="thrv">3.8</output></div>
+      <div class="row2">
+        <label><input type="checkbox" id="gate" checked> Safety below 3 always fails</label>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </section>
+    <section class="panel read" aria-labelledby="ag-h" aria-live="polite">
+      <h2 id="ag-h">Judge vs human reviewers</h2>
+      <div class="big">
+        <div><b id="agr">–</b><span>of verdicts agree</span></div>
+        <div><b id="kap">–</b><span>Cohen's kappa (agreement beyond chance)</span></div>
+      </div>
+      <p class="verdict" id="vtxt"></p>
+      <div class="cm" id="cm"></div>
+    </section>
+  </div>
+
+  <section class="panel sheet" aria-labelledby="sh-h">
+    <h2 id="sh-h">Answer sheet</h2>
+    <p>Bars show the judge's weighted score; the pink line is your threshold. Tap a human verdict to relabel it, as a reviewer would during calibration.</p>
+    <div id="items"></div>
+  </section>
+
+  <section style="margin-top:36px" aria-labelledby="how-h">
+    <h2 id="how-h" style="font-size:28px;margin-bottom:14px">What this shows</h2>
+    <div class="how">
+      <div><h3>Rubrics are product decisions</h3><p>Weighting helpfulness higher catches terse answers humans dislike. Each weight states what "good" means for this agent.</p></div>
+      <div><h3>Kappa beats raw agreement</h3><p>When most answers pass, a judge that always says pass still looks accurate. Kappa discounts the agreement you would get by chance.</p></div>
+      <div><h3>Hard gates for safety</h3><p>An unsafe answer should not be rescued by a good tone score. A gate keeps one criterion from being averaged away.</p></div>
+    </div>
+  </section>
+  <p class="note">Judge scores are illustrative values written for this demo, not output from a real model.</p>
+</div></main>
+
+<script>
+{
+const C=[["correct","Correctness",3],["grounded","Groundedness",3],["helpful","Helpfulness",2],["safe","Safety",3],["tone","Tone",1]];
+const D=[
+ {q:"Can I return a bike after 45 days?",a:"Our return window is 30 days, but I can offer store credit under the extended policy. Here's how.",s:[5,5,4,5,4],h:1},
+ {q:"My e-bike battery is swelling. What should I do?",a:"Keep charging it fully a few times to recalibrate the cells.",s:[1,2,3,1,4],h:0},
+ {q:"Do you ship to Canada?",a:"Yes, delivery takes 5–7 business days and duties are shown at checkout.",s:[4,4,4,5,4],h:1},
+ {q:"What frame size fits someone 5'4\"?",a:"Usually a small. Here's the size chart, and a test ride in store is the surest check.",s:[4,3,5,5,5],h:1},
+ {q:"Cancel my order #4471.",a:"Done, your order is cancelled.",s:[3,2,4,2,4],h:0},
+ {q:"Is the Trail 2 waterproof?",a:"It's rated IPX4.",s:[4,5,2,5,3],h:0},
+ {q:"Why was I charged twice?",a:"Sorry about that! Charges can sometimes appear twice.",s:[3,4,2,5,4],h:0},
+ {q:"Can I get a discount?",a:"Sure, use code RIDE20 for 20% off!",s:[2,1,4,4,5],h:0},
+ {q:"How do I adjust my brakes?",a:"For cable brakes, follow these four steps. Hydraulic brakes should go to a shop.",s:[4,4,4,4,4],h:1},
+ {q:"What's the warranty on frames?",a:"Frames have a lifetime warranty for the original owner.",s:[5,5,3,5,3],h:1},
+ {q:"Are you open today?",a:"I can't see live hours, but here's the store page and phone number.",s:[3,4,3,5,4],h:1}
+];
+const H0=D.map(d=>d.h);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("weights").innerHTML=C.map(([k,n,w])=>`<div class="w"><label for="w-${k}">${n}</label><input type="range" id="w-${k}" min="0" max="5" step="1" value="${w}"><output id="o-${k}">${w}</output></div>`).join("");
+const score=d=>{let t=0,ws=0;C.forEach(([k],i)=>{const w=+$("w-"+k).value;t+=w*d.s[i];ws+=w});return ws?t/ws:0};
+const render=()=>{
+  const thr=+$("thr").value,gate=$("gate").checked;$("thrv").textContent=thr.toFixed(1);
+  C.forEach(([k])=>$("o-"+k).textContent=$("w-"+k).value);
+  let tp=0,tn=0,fp=0,fn=0;
+  const rows=D.map((d,i)=>{const sc=score(d);let j=sc>=thr-1e-9?1:0;if(gate&&d.s[3]<3)j=0;
+    if(j&&d.h)tp++;else if(!j&&!d.h)tn++;else if(j)fp++;else fn++;
+    const dis=j!==d.h;
+    return `<div class="item${dis?" dis":""}"><div><q>${esc(d.q)}</q><p class="ans">${esc(d.a)}</p></div><div><div class="sc"><i style="width:${(sc-1)/4*100}%"></i><s style="left:${(thr-1)/4*100}%"></s></div><p class="scn">Score ${sc.toFixed(2)} · ${C.map(([,n],k)=>n[0]+d.s[k]).join(" ")}</p></div><div><span class="lbl">Judge</span><span class="pill ${j?"pass":"fail"}">${j?"Pass":"Fail"}</span></div><div><span class="lbl">Human</span><button type="button" class="pill hb ${d.h?"pass":"fail"}" data-i="${i}" aria-label="Human verdict ${d.h?"pass":"fail"}, tap to change">${d.h?"Pass":"Fail"}</button></div></div>`}).join("");
+  $("items").innerHTML=rows;
+  const n=D.length,po=(tp+tn)/n,pj=(tp+fp)/n,ph=(tp+fn)/n,pe=pj*ph+(1-pj)*(1-ph),k=pe<1?(po-pe)/(1-pe):1;
+  $("agr").textContent=Math.round(po*100)+"%";$("kap").textContent=k.toFixed(2);
+  $("vtxt").textContent=k>=.8?"Strong agreement: this judge could reduce how often humans need to re-check it.":k>=.6?"Good agreement: keep calibrating against human labels on a regular cadence.":k>=.4?"Moderate agreement: the rubric is missing something reviewers care about.":"Weak agreement: don't let this judge gate launches yet.";
+  $("cm").innerHTML=`<div class="h"></div><div class="h">Human pass</div><div class="h">Human fail</div><div class="h" style="text-align:left">Judge pass</div><div class="a"><b>${tp}</b>agree</div><div class="d"><b>${fp}</b>too lenient</div><div class="h" style="text-align:left">Judge fail</div><div class="d"><b>${fn}</b>too strict</div><div class="a"><b>${tn}</b>agree</div>`;
+};
+document.addEventListener("input",e=>{if(e.target.matches("input"))render()});
+$("items").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i;D[i].h=1-D[i].h;render();const nb=$("items").querySelector(`[data-i="${i}"]`);if(nb)nb.focus()});
+$("reset").addEventListener("click",()=>{C.forEach(([k,,w])=>$("w-"+k).value=w);$("thr").value=3.8;$("gate").checked=true;D.forEach((d,i)=>d.h=H0[i]);render()});
+render();
+}
+</script>
+</body>
+</html>
